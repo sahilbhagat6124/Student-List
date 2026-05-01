@@ -1,0 +1,57 @@
+
+<!-- Problem 1: Student List
+
+👉 Input: name, marks
+👉 Task:
+
+Add student to table
+Show Pass/Fail (marks ≥ 40 pass) -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Student data</h1>
+    <input type="text" placeholder="Enter our name" id="name">
+    <input type="number" placeholder="Enter Marks" id="Marks">
+    <button id="submit" onclick="check_Res()">Click me to check</button>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <td>Name</td>
+                <td>Marks</td>
+                <td>Result</td>
+            </tr>
+        </thead>
+        <tbody id="output"></tbody>
+    </table>
+
+    <script>
+        function check_Res(){
+            let name = document.getElementById("name").value;
+            let marks = document.getElementById("Marks").value;
+
+            let tr = document.createElement("tr");
+            let td1 = document.createElement("td");
+            td1.textContent = name;
+            let td2 = document.createElement("td");
+            td2.textContent = marks;
+            let td3 = document.createElement("td");
+               if (marks >= 40){
+                    td3.textContent = "pass"
+                }
+                else{
+                    td3.textContent = "fail"
+                }
+            
+            tr.append(td1,td2,td3);
+            document.getElementById("output").appendChild(tr);
+        }
+
+    </script>
+</body>
+</html>
